@@ -1,0 +1,96 @@
+@charset "UTF-8";
+
+/*
+ * Nord DB companion for the Tabs plugin iframe.
+ *
+ * Logseq theme-plugin CSS is loaded in the main document and cannot select
+ * nodes inside this iframe. Keep these overrides after the bundled Tabs CSS.
+ */
+
+html:has(main.dark),
+body:has(main.dark) {
+  color-scheme: dark;
+  color: #d8dee9 !important;
+  background-color: #2e3440 !important;
+}
+
+html:has(main.light),
+body:has(main.light) {
+  color-scheme: light;
+  color: #3b4252 !important;
+  background-color: #eceff4 !important;
+}
+
+main.dark,
+main.dark .logseq-tab-wrapper {
+  color: #d8dee9 !important;
+  background-color: #242933 !important;
+}
+
+main.light,
+main.light .logseq-tab-wrapper {
+  color: #3b4252 !important;
+  background-color: #e5e9f0 !important;
+}
+
+.dark .logseq-tab {
+  border-color: #434c5e !important;
+  color: #e5e9f0 !important;
+}
+
+.dark .logseq-tab[data-active="false"] {
+  color: #d8dee9 !important;
+  background-color: #3b4252 !important;
+}
+
+.dark .logseq-tab[data-active="true"] {
+  border-color: #88c0d0 !important;
+  color: #eceff4 !important;
+  background-color: #434c5e !important;
+}
+
+.light .logseq-tab {
+  border-color: #cdd6e4 !important;
+  color: #3b4252 !important;
+}
+
+.light .logseq-tab[data-active="false"] {
+  color: #4c566a !important;
+  background-color: #e5e9f0 !important;
+}
+
+.light .logseq-tab[data-active="true"] {
+  border-color: #5e81ac !important;
+  color: #2e3440 !important;
+  background-color: #d8dee9 !important;
+}
+
+.dark .logseq-tab .text-xs {
+  border-color: #4c566a !important;
+  color: #e5e9f0 !important;
+  background-color: #242933 !important;
+}
+
+.light .logseq-tab .text-xs {
+  border-color: #cdd6e4 !important;
+  color: #434c5e !important;
+  background-color: #eceff4 !important;
+}
+
+.dark .logseq-tab :is(.text-blue-600, strong) {
+  color: #88c0d0 !important;
+}
+
+.light .logseq-tab :is(.text-blue-600, strong) {
+  color: #5e81ac !important;
+}
+
+.dark .logseq-tab button:hover {
+  color: #eceff4 !important;
+  background-color: #434c5e !important;
+}
+
+.light .logseq-tab button:hover {
+  color: #2e3440 !important;
+  background-color: #d8dee9 !important;
+}

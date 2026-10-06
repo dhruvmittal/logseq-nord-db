@@ -1,0 +1,983 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   Nord Theme for Logseq DB (2.0.1+)
+   Official Arctic, north-bluish palette by Arctic Ice Studio
+   Coordinated Dark (Polar Night) and Light (Snow Storm) palettes.
+   ========================================================================== */
+
+/* -------------------------------------------------------------------------- */
+/* 1. Official Nord Palette & Global Variables                                */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  /* Polar Night (Dark Canvas & Surfaces) */
+  --nord0: #2e3440;
+  --nord1: #3b4252;
+  --nord2: #434c5e;
+  --nord3: #4c566a;
+
+  /* Snow Storm (Light Canvas & Text) */
+  --nord4: #d8dee9;
+  --nord5: #e5e9f0;
+  --nord6: #eceff4;
+
+  /* Frost (Cool Blue & Turquoise Accents) */
+  --nord7: #8fbcbb;
+  --nord8: #88c0d0;
+  --nord9: #81a1c1;
+  --nord10: #5e81ac;
+
+  /* Aurora (Vibrant Accents) */
+  --nord11: #bf616a;
+  --nord12: #d08770;
+  --nord13: #ebcb8b;
+  --nord14: #a3be8c;
+  --nord15: #b48ead;
+
+  /* Typography Stacks */
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ls-font-family: var(--font-family);
+  --ls-font-family-code: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. Dark Palette (Polar Night + Frost)                                      */
+/* -------------------------------------------------------------------------- */
+
+html[data-theme="dark"][data-color],
+html[data-theme="dark"],
+.dark-theme,
+html:has(main.dark),
+body:has(main.dark),
+#app:has(> main.dark),
+main.dark,
+.dark {
+  color-scheme: dark;
+
+  /* Classic Logseq --ls-* Surface Tokens */
+  --ls-primary-background-color: var(--nord0);
+  --ls-primary-background-color1: var(--nord0);
+  --ls-secondary-background-color: #242933;
+  --ls-secondary-background-color1: #242933;
+  --ls-tertiary-background-color: var(--nord1);
+  --ls-tertiary-background-color1: var(--nord1);
+  --ls-quaternary-background-color: var(--nord2);
+  --ls-quaternary-background-color1: var(--nord2);
+  --ls-quinary-background-color: var(--nord3);
+  --ls-senary-background-color: #566177;
+
+  --ls-top-bar-background: #242933;
+  --ls-main-content-background: var(--nord0);
+  --ls-main-content-background-color: var(--nord0);
+  --ls-left-sidebar-background: #242933;
+  --ls-left-sidebar-bg-color: #242933;
+  --ls-left-sidebar-background-color: #242933;
+  --ls-right-sidebar-background: var(--nord1);
+  --ls-right-sidebar-background-color: var(--nord1);
+  --ls-right-sidebar-content-background: var(--nord1);
+  --ls-right-sidebar-topbar-color: var(--nord5);
+  --ls-right-ridebar-color: #242933;
+  --ls-settings-dropdown-background: var(--nord1);
+  --ls-settings-dropdown-link-item-background: var(--nord2);
+  --ls-modal-panel-color: var(--nord1);
+  --ls-search-background-color: var(--nord1);
+  --ls-notification-background: var(--nord1);
+  --ls-notification-text-color: var(--nord6);
+
+  /* Classic Logseq --ls-* Text & Icon Tokens */
+  --ls-title-text-color: var(--nord6);
+  --ls-primary-text-color: var(--nord4);
+  --ls-secondary-text-color: var(--nord5);
+  --ls-left-sidebar-text-color: var(--nord4);
+  --ls-header-button-text-color: var(--nord4);
+  --ls-header-button-text-color-hover: var(--nord8);
+  --ls-icon-color: var(--nord4);
+  --ls-search-icon-color: var(--nord8);
+  --ls-head-text-color: var(--nord6);
+
+  /* Links, References & Interactive */
+  --ls-link-text-color: var(--nord8);
+  --ls-link-text-hover-color: var(--nord7);
+  --ls-link-ref-text-color: var(--nord9);
+  --ls-link-ref-text-hover-color: var(--nord8);
+  --ls-page-ref-text-color: var(--nord9);
+  --ls-page-ref-text-color-hover: var(--nord8);
+  --ls-anchor-link-text-color-hover: var(--nord7);
+  --ls-block-ref-link-text-color: var(--nord4);
+  --ls-tag-text-color: var(--nord12);
+  --ls-tag-text-hover-color: var(--nord13);
+  --ls-dropdown-title-color: var(--nord8);
+  --ls-active-primary-color: var(--nord8);
+  --ls-active-secondary-color: var(--nord9);
+  --ls-button-background: var(--nord10);
+  --ls-button-background-hsl: 213deg 31% 52%;
+  --ls-button-text-color: var(--nord6);
+
+  /* Borders & Bullet Guides */
+  --ls-border-color: var(--nord2);
+  --ls-secondary-border-color: var(--nord3);
+  --ls-tertiary-border-color: var(--nord1);
+  --ls-block-bullet-color: var(--nord3);
+  --ls-block-bullet-border-color: var(--nord3);
+  --ls-block-bullet-active-color: var(--nord8);
+  --ls-guideline-color: var(--nord2);
+  --ls-guideline-hover-color: var(--nord8);
+
+  /* Interactive States & Highlights */
+  --ls-left-sidebar-active-background: var(--nord2);
+  --ls-left-sidebar-hover-background: var(--nord1);
+  --ls-header-button-background: var(--nord1);
+  --ls-header-button-hover: var(--nord2);
+  --ls-menu-hover-color: var(--nord2);
+  --ls-a-chosen-bg: var(--nord2);
+  --ls-page-reference-hover-background: var(--nord2);
+  --ls-page-reference-block-hover-background: var(--nord1);
+  --ls-selection-background-color: #434c5e99;
+  --ls-block-highlight-color: var(--nord2);
+
+  /* Content Surfaces */
+  --ls-table-tr-even-background-color: #282e39;
+  --ls-page-properties-background-color: #242933;
+  --ls-block-properties-background-color: var(--nord1);
+  --ls-page-inline-code-color: var(--nord7);
+  --ls-page-inline-code-bg-color: #242933;
+  --ls-page-code-color: var(--nord4);
+  --ls-page-code-bg-color: #242933;
+  --ls-page-code-border-color: var(--nord2);
+  --ls-page-blockquote-color: var(--nord5);
+  --ls-page-blockquote-bg-color: var(--nord1);
+  --ls-page-blockquote-border-color: var(--nord8);
+  --ls-page-mark-color: var(--nord0);
+  --ls-page-mark-bg-color: var(--nord13);
+
+  /* Scrollbars */
+  --ls-scrollbar-foreground-color: var(--nord3);
+  --ls-scrollbar-background-color: #242933;
+  --ls-scrollbar-color: #242933;
+
+  /* Heading & Typography CT Tokens */
+  --color-level-1: var(--nord1);
+  --color-level-2: var(--nord2);
+  --color-level-3: var(--nord3);
+  --color-level-4: #566177;
+  --color-level-5: #6c7a94;
+  --color-level-6: var(--nord4);
+  --ct-color-level-1: var(--nord1);
+
+  --ct-h1-color: var(--nord8);
+  --ct-h2-color: var(--nord9);
+  --ct-h3-color: var(--nord7);
+  --ct-bold-color: var(--nord12);
+  --ct-italic-color: var(--nord15);
+
+  /* Opt-in #Border Block Tokens */
+  --border-block-border: var(--nord8);
+  --border-block-background: var(--nord1);
+  --border-block-shadow: rgb(0 0 0 / 30%);
+
+  /* ------------------------------------------------------------------------ */
+  /* Logseq DB Radix UI Scales (Gray)                                         */
+  /* ------------------------------------------------------------------------ */
+  --lx-gray-01: #242933;
+  --lx-gray-02: #282e39;
+  --lx-gray-03: var(--nord0);
+  --lx-gray-04: #353c4a;
+  --lx-gray-05: var(--nord1);
+  --lx-gray-06: var(--nord2);
+  --lx-gray-07: var(--nord3);
+  --lx-gray-08: #5c687e;
+  --lx-gray-09: #72809a;
+  --lx-gray-10: #93a1b8;
+  --lx-gray-11: var(--nord4);
+  --lx-gray-12: var(--nord6);
+
+  --lx-gray-01-alpha: #eceff405;
+  --lx-gray-02-alpha: #eceff40a;
+  --lx-gray-03-alpha: #eceff412;
+  --lx-gray-04-alpha: #eceff41a;
+  --lx-gray-05-alpha: #eceff424;
+  --lx-gray-06-alpha: #eceff433;
+  --lx-gray-07-alpha: #eceff447;
+  --lx-gray-08-alpha: #eceff466;
+  --lx-gray-09-alpha: #eceff48c;
+  --lx-gray-10-alpha: #eceff4b0;
+  --lx-gray-11-alpha: #eceff4d4;
+  --lx-gray-12-alpha: #eceff4f5;
+
+  /* ------------------------------------------------------------------------ */
+  /* Logseq DB Radix UI Scales (Accent - Frost Cyan)                          */
+  /* ------------------------------------------------------------------------ */
+  --lx-accent-01: #1a2a33;
+  --lx-accent-02: #1e333e;
+  --lx-accent-03: #223e4c;
+  --lx-accent-04: #274b5b;
+  --lx-accent-05: #2d5a6e;
+  --lx-accent-06: #356b82;
+  --lx-accent-07: #3f7e9b;
+  --lx-accent-08: #4c96b7;
+  --lx-accent-09: var(--nord8);
+  --lx-accent-10: var(--nord7);
+  --lx-accent-11: #9fd4d8;
+  --lx-accent-12: var(--nord6);
+
+  --rx-logseq-01: var(--lx-accent-01);
+  --rx-logseq-02: var(--lx-accent-02);
+  --rx-logseq-03: var(--lx-accent-03);
+  --rx-logseq-04: var(--lx-accent-04);
+  --rx-logseq-05: var(--lx-accent-05);
+  --rx-logseq-06: var(--lx-accent-06);
+  --rx-logseq-07: var(--lx-accent-07);
+  --rx-logseq-08: var(--lx-accent-08);
+  --rx-logseq-09: var(--lx-accent-09);
+  --rx-logseq-10: var(--lx-accent-10);
+  --rx-logseq-11: var(--lx-accent-11);
+  --rx-logseq-12: var(--lx-accent-12);
+
+  --lx-accent-01-alpha: #88c0d00a;
+  --lx-accent-02-alpha: #88c0d014;
+  --lx-accent-03-alpha: #88c0d024;
+  --lx-accent-04-alpha: #88c0d036;
+  --lx-accent-05-alpha: #88c0d04d;
+  --lx-accent-06-alpha: #88c0d066;
+  --lx-accent-07-alpha: #88c0d085;
+  --lx-accent-08-alpha: #88c0d0a8;
+  --lx-accent-09-alpha: #88c0d0cc;
+  --lx-accent-10-alpha: #8fbcbbe0;
+  --lx-accent-11-alpha: #9fd4d8f0;
+  --lx-accent-12-alpha: #eceff4fa;
+
+  --lx-popover-bg: var(--nord1);
+
+  /* ------------------------------------------------------------------------ */
+  /* Logseq DB shadcn / Tailwind HSL Tokens                                   */
+  /* ------------------------------------------------------------------------ */
+  --background: 220 16% 22%;
+  --foreground: 218 27% 94%;
+  --card: 220 16% 28%;
+  --card-foreground: 218 27% 94%;
+  --popover: 220 16% 26%;
+  --popover-foreground: 218 27% 94%;
+  --primary: 193 44% 67%;
+  --primary-foreground: 220 16% 22%;
+  --secondary: 220 17% 31%;
+  --secondary-foreground: 218 27% 94%;
+  --muted: 220 16% 28%;
+  --muted-foreground: 219 28% 70%;
+  --accent: 220 17% 31%;
+  --accent-foreground: 218 27% 94%;
+  --destructive: 354 42% 56%;
+  --destructive-foreground: 218 27% 94%;
+  --border: 220 16% 36%;
+  --input: 220 16% 31%;
+  --ring: 193 44% 67%;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. Light Palette (Snow Storm + Frost)                                      */
+/* -------------------------------------------------------------------------- */
+
+html[data-theme="light"][data-color],
+html[data-theme="light"],
+.light-theme,
+html:has(main.light),
+body:has(main.light),
+#app:has(> main.light),
+main.light,
+.light {
+  color-scheme: light;
+
+  /* Classic Logseq --ls-* Surface Tokens */
+  --ls-primary-background-color: var(--nord6);
+  --ls-primary-background-color1: var(--nord6);
+  --ls-secondary-background-color: var(--nord5);
+  --ls-secondary-background-color1: var(--nord5);
+  --ls-tertiary-background-color: var(--nord4);
+  --ls-tertiary-background-color1: var(--nord4);
+  --ls-quaternary-background-color: #c9d2df;
+  --ls-quaternary-background-color1: #c9d2df;
+  --ls-quinary-background-color: #b3bfd1;
+  --ls-senary-background-color: #9cb0c6;
+
+  --ls-top-bar-background: var(--nord5);
+  --ls-main-content-background: var(--nord6);
+  --ls-main-content-background-color: var(--nord6);
+  --ls-left-sidebar-background: var(--nord5);
+  --ls-left-sidebar-bg-color: var(--nord5);
+  --ls-left-sidebar-background-color: var(--nord5);
+  --ls-right-sidebar-background: var(--nord4);
+  --ls-right-sidebar-background-color: var(--nord4);
+  --ls-right-sidebar-content-background: var(--nord4);
+  --ls-right-sidebar-topbar-color: var(--nord1);
+  --ls-right-ridebar-color: var(--nord5);
+  --ls-settings-dropdown-background: var(--nord5);
+  --ls-settings-dropdown-link-item-background: var(--nord4);
+  --ls-modal-panel-color: var(--nord5);
+  --ls-search-background-color: var(--nord5);
+  --ls-notification-background: var(--nord4);
+  --ls-notification-text-color: var(--nord0);
+
+  /* Classic Logseq --ls-* Text & Icon Tokens */
+  --ls-title-text-color: var(--nord0);
+  --ls-primary-text-color: var(--nord1);
+  --ls-secondary-text-color: var(--nord2);
+  --ls-left-sidebar-text-color: var(--nord1);
+  --ls-header-button-text-color: var(--nord3);
+  --ls-header-button-text-color-hover: var(--nord0);
+  --ls-icon-color: var(--nord3);
+  --ls-search-icon-color: var(--nord10);
+  --ls-head-text-color: var(--nord0);
+
+  /* Links, References & Interactive */
+  --ls-link-text-color: var(--nord10);
+  --ls-link-text-hover-color: var(--nord9);
+  --ls-link-ref-text-color: #436d9d;
+  --ls-link-ref-text-hover-color: var(--nord10);
+  --ls-page-ref-text-color: #436d9d;
+  --ls-page-ref-text-color-hover: var(--nord10);
+  --ls-anchor-link-text-color-hover: var(--nord9);
+  --ls-block-ref-link-text-color: var(--nord1);
+  --ls-tag-text-color: #b36319;
+  --ls-tag-text-hover-color: #c97526;
+  --ls-dropdown-title-color: var(--nord10);
+  --ls-active-primary-color: var(--nord10);
+  --ls-active-secondary-color: var(--nord9);
+  --ls-button-background: var(--nord10);
+  --ls-button-background-hsl: 213deg 31% 52%;
+  --ls-button-text-color: var(--nord6);
+
+  /* Borders & Bullet Guides */
+  --ls-border-color: #cdd6e4;
+  --ls-secondary-border-color: var(--nord4);
+  --ls-tertiary-border-color: var(--nord5);
+  --ls-block-bullet-color: #abb8cc;
+  --ls-block-bullet-border-color: #abb8cc;
+  --ls-block-bullet-active-color: var(--nord10);
+  --ls-guideline-color: #cdd6e4;
+  --ls-guideline-hover-color: var(--nord10);
+
+  /* Interactive States & Highlights */
+  --ls-left-sidebar-active-background: var(--nord4);
+  --ls-left-sidebar-hover-background: #edf0f5;
+  --ls-header-button-background: var(--nord4);
+  --ls-header-button-hover: #cdd6e4;
+  --ls-menu-hover-color: var(--nord4);
+  --ls-a-chosen-bg: var(--nord4);
+  --ls-page-reference-hover-background: var(--nord4);
+  --ls-page-reference-block-hover-background: var(--nord5);
+  --ls-selection-background-color: #88c0d040;
+  --ls-block-highlight-color: var(--nord4);
+
+  /* Content Surfaces */
+  --ls-table-tr-even-background-color: var(--nord5);
+  --ls-page-properties-background-color: var(--nord5);
+  --ls-block-properties-background-color: var(--nord4);
+  --ls-page-inline-code-color: #2b7086;
+  --ls-page-inline-code-bg-color: var(--nord5);
+  --ls-page-code-color: var(--nord1);
+  --ls-page-code-bg-color: var(--nord5);
+  --ls-page-code-border-color: #cdd6e4;
+  --ls-page-blockquote-color: var(--nord2);
+  --ls-page-blockquote-bg-color: var(--nord5);
+  --ls-page-blockquote-border-color: var(--nord10);
+  --ls-page-mark-color: var(--nord0);
+  --ls-page-mark-bg-color: #f0d494;
+
+  /* Scrollbars */
+  --ls-scrollbar-foreground-color: #bcc6d7;
+  --ls-scrollbar-background-color: var(--nord5);
+  --ls-scrollbar-color: var(--nord5);
+
+  /* Heading & Typography CT Tokens */
+  --color-level-1: var(--nord5);
+  --color-level-2: var(--nord4);
+  --color-level-3: #c9d2df;
+  --color-level-4: #b3bfd1;
+  --color-level-5: #9cb0c6;
+  --color-level-6: var(--nord3);
+  --ct-color-level-1: var(--nord4);
+
+  --ct-h1-color: var(--nord10);
+  --ct-h2-color: #436d9d;
+  --ct-h3-color: #3b7f8c;
+  --ct-bold-color: #b36319;
+  --ct-italic-color: #8f5d87;
+
+  /* Opt-in #Border Block Tokens */
+  --border-block-border: var(--nord10);
+  --border-block-background: var(--nord5);
+  --border-block-shadow: rgb(46 52 64 / 12%);
+
+  /* ------------------------------------------------------------------------ */
+  /* Logseq DB Radix UI Scales (Gray)                                         */
+  /* ------------------------------------------------------------------------ */
+  --lx-gray-01: #f8fafc;
+  --lx-gray-02: var(--nord6);
+  --lx-gray-03: var(--nord5);
+  --lx-gray-04: #dfe5ee;
+  --lx-gray-05: var(--nord4);
+  --lx-gray-06: #c8d2e0;
+  --lx-gray-07: #b3bfd1;
+  --lx-gray-08: #9caabf;
+  --lx-gray-09: #7b8ea7;
+  --lx-gray-10: var(--nord3);
+  --lx-gray-11: var(--nord2);
+  --lx-gray-12: var(--nord0);
+
+  --lx-gray-01-alpha: #2e344005;
+  --lx-gray-02-alpha: #2e34400a;
+  --lx-gray-03-alpha: #2e344012;
+  --lx-gray-04-alpha: #2e34401a;
+  --lx-gray-05-alpha: #2e344026;
+  --lx-gray-06-alpha: #2e344036;
+  --lx-gray-07-alpha: #2e34404f;
+  --lx-gray-08-alpha: #2e34406e;
+  --lx-gray-09-alpha: #2e344094;
+  --lx-gray-10-alpha: #2e3440b8;
+  --lx-gray-11-alpha: #2e3440d9;
+  --lx-gray-12-alpha: #2e3440f5;
+
+  /* ------------------------------------------------------------------------ */
+  /* Logseq DB Radix UI Scales (Accent - Deep Water Blue)                     */
+  /* ------------------------------------------------------------------------ */
+  --lx-accent-01: #f2f7fc;
+  --lx-accent-02: #e4eef9;
+  --lx-accent-03: #d1e2f4;
+  --lx-accent-04: #bcd4ee;
+  --lx-accent-05: #a2c3e6;
+  --lx-accent-06: #86b0de;
+  --lx-accent-07: #689bd4;
+  --lx-accent-08: #4f85c7;
+  --lx-accent-09: var(--nord10);
+  --lx-accent-10: #4a6c96;
+  --lx-accent-11: #385579;
+  --lx-accent-12: #21354e;
+
+  --rx-logseq-01: var(--lx-accent-01);
+  --rx-logseq-02: var(--lx-accent-02);
+  --rx-logseq-03: var(--lx-accent-03);
+  --rx-logseq-04: var(--lx-accent-04);
+  --rx-logseq-05: var(--lx-accent-05);
+  --rx-logseq-06: var(--lx-accent-06);
+  --rx-logseq-07: var(--lx-accent-07);
+  --rx-logseq-08: var(--lx-accent-08);
+  --rx-logseq-09: var(--lx-accent-09);
+  --rx-logseq-10: var(--lx-accent-10);
+  --rx-logseq-11: var(--lx-accent-11);
+  --rx-logseq-12: var(--lx-accent-12);
+
+  --lx-accent-01-alpha: #5e81ac0a;
+  --lx-accent-02-alpha: #5e81ac14;
+  --lx-accent-03-alpha: #5e81ac24;
+  --lx-accent-04-alpha: #5e81ac36;
+  --lx-accent-05-alpha: #5e81ac4d;
+  --lx-accent-06-alpha: #5e81ac66;
+  --lx-accent-07-alpha: #5e81ac85;
+  --lx-accent-08-alpha: #5e81aca8;
+  --lx-accent-09-alpha: #5e81accc;
+  --lx-accent-10-alpha: #4a6c96e0;
+  --lx-accent-11-alpha: #385579f0;
+  --lx-accent-12-alpha: #21354efa;
+
+  --lx-popover-bg: var(--nord5);
+
+  /* ------------------------------------------------------------------------ */
+  /* Logseq DB shadcn / Tailwind HSL Tokens                                   */
+  /* ------------------------------------------------------------------------ */
+  --background: 218 27% 94%;
+  --foreground: 220 16% 22%;
+  --card: 218 29% 92%;
+  --card-foreground: 220 16% 22%;
+  --popover: 218 29% 92%;
+  --popover-foreground: 220 16% 22%;
+  --primary: 213 31% 52%;
+  --primary-foreground: 218 27% 94%;
+  --secondary: 219 27% 88%;
+  --secondary-foreground: 220 16% 22%;
+  --muted: 219 27% 88%;
+  --muted-foreground: 220 16% 36%;
+  --accent: 219 27% 88%;
+  --accent-foreground: 220 16% 22%;
+  --destructive: 354 42% 56%;
+  --destructive-foreground: 218 27% 94%;
+  --border: 219 27% 84%;
+  --input: 219 27% 84%;
+  --ring: 213 31% 52%;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. Font Fix & Icon Glyph Protection                                        */
+/* -------------------------------------------------------------------------- */
+
+html,
+body,
+#root,
+#app,
+#app-container,
+.cp__sidebar-main-layout,
+.editor-inner {
+  font-family: var(--font-family);
+}
+
+/* Strictly protect icon fonts against blanket font-family overrides */
+.ti,
+[class^="ti-"],
+[class*=" ti-"],
+.tabler-icon {
+  font-family: "tabler-icons" !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+  line-height: 1 !important;
+  speak: never;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre,
+.CodeMirror,
+.cm-editor,
+.extensions__code,
+.code-editor {
+  font-family: var(--ls-font-family-code) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. Solid Application Surfaces                                              */
+/* -------------------------------------------------------------------------- */
+
+html,
+body,
+#root,
+#app,
+#app-container {
+  color: var(--ls-primary-text-color);
+  background-color: var(--ls-primary-background-color) !important;
+}
+
+main.theme-container-inner {
+  --left-sidebar-bg-color: var(--ls-left-sidebar-background);
+}
+
+.cp__sidebar-main-layout,
+.cp__sidebar-main-content,
+#main-content-container {
+  background-color: var(--ls-main-content-background) !important;
+}
+
+.left-sidebar,
+.left-sidebar-inner,
+.left-sidebar-inner.as-container {
+  border-color: var(--ls-border-color) !important;
+  background-color: var(--ls-left-sidebar-background) !important;
+}
+
+.cp__right-sidebar,
+.cp__right-sidebar-inner,
+#right-sidebar {
+  border-color: var(--ls-border-color) !important;
+  background-color: var(--ls-right-sidebar-background) !important;
+}
+
+.cp__right-sidebar-topbar,
+.cp__right-sidebar-scrollable,
+.cp__right-sidebar-scollable,
+.sidebar-contents-container,
+.sidebar-item-list,
+.sidebar-panel-content {
+  background-color: var(--ls-right-sidebar-content-background) !important;
+}
+
+.cp__right-sidebar .sidebar-item,
+.cp__right-sidebar-inner .sidebar-item,
+#right-sidebar .sidebar-item {
+  border-color: var(--ls-border-color);
+  background-color: var(--lx-gray-03) !important;
+}
+
+.sidebar-item.item-type-block .sidebar-item-header {
+  background: linear-gradient(
+    90deg,
+    var(--ls-secondary-background-color),
+    var(--ls-tertiary-background-color)
+  ) !important;
+}
+
+.sidebar-content-group-inner > .hd,
+.left-sidebar-inner :is(.favorite-item, .recent-item):hover {
+  background-color: var(--lx-gray-04) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. Complete Titlebar & Header Coverage (Logseq DB 2.0.1)                  */
+/* -------------------------------------------------------------------------- */
+
+.cp__header,
+#head,
+.titlebar,
+#titlebar,
+.window-title-bar,
+[data-tauri-drag-region],
+.electron-drag-region {
+  border-bottom: 1px solid var(--ls-border-color) !important;
+  background: var(--ls-top-bar-background) !important;
+  color: var(--ls-primary-text-color) !important;
+}
+
+/* Universal header buttons & action elements */
+.cp__header :is(button, .button, .ui__button, a, .nav-action) {
+  color: var(--ls-header-button-text-color) !important;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cp__header
+  :is(
+    button:hover,
+    .button:hover,
+    .ui__button:hover,
+    .ui__button[data-button="icon"].as-ghost:hover,
+    .ui__button.as-ghost[data-state="open"],
+    .ui__button.as-ghost.is-active,
+    .nav-action:hover
+  ) {
+  color: var(--ls-header-button-text-color-hover) !important;
+  background-color: var(--ls-header-button-hover) !important;
+}
+
+/* Universal Titlebar SVG Icon handling */
+.cp__header svg,
+.cp__header :is(button, .button, .ui__button, a, span) > svg,
+.titlebar svg {
+  color: inherit !important;
+}
+
+.cp__header svg:not([fill="none"]),
+.titlebar svg:not([fill="none"]) {
+  fill: currentColor;
+}
+
+.cp__header svg[stroke],
+.titlebar svg[stroke] {
+  stroke: currentColor;
+}
+
+.cp__header svg[fill="none"],
+.titlebar svg[fill="none"] {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+
+/* Navigation History (Back / Forward arrows) */
+.cp__header .nav-history,
+.cp__header .nav-history :is(button, .ui__button) {
+  color: var(--ls-header-button-text-color) !important;
+}
+
+.cp__header .nav-history :is(button, .ui__button):hover {
+  color: var(--ls-header-button-text-color-hover) !important;
+  background-color: var(--ls-header-button-hover) !important;
+}
+
+.cp__header .nav-history :is(button, .ui__button):disabled {
+  opacity: 0.35 !important;
+  cursor: not-allowed;
+}
+
+/* Titlebar Database / Graph selector */
+.cp__header :is(.current-repo, .repo-name, .graph-selector) {
+  color: var(--ls-title-text-color) !important;
+  font-weight: 500;
+}
+
+.cp__header :is(.current-repo, .repo-name, .graph-selector):hover {
+  color: var(--ls-active-primary-color) !important;
+}
+
+/* Titlebar Search Bar & Search Progress */
+.cp__header .search-index-progress {
+  background-color: var(--ls-tertiary-background-color) !important;
+}
+
+.cp__header .search-index-progress > * {
+  background-color: var(--ls-active-primary-color) !important;
+}
+
+.cp__header :is(.search-trigger, [data-testid="search-bar"], .search-bar) {
+  color: var(--ls-primary-text-color) !important;
+  background-color: var(--ls-search-background-color) !important;
+  border: 1px solid var(--ls-border-color) !important;
+  border-radius: 6px;
+}
+
+.cp__header :is(.search-trigger, [data-testid="search-bar"], .search-bar):hover {
+  border-color: var(--ls-active-primary-color) !important;
+}
+
+/* Titlebar Sync & RTC collaborators indicator */
+.cp__header .rtc-collaborators,
+.cp__header .rtc-collaborators.bg-gray-01 {
+  border: 1px solid var(--ls-border-color) !important;
+  background-color: var(--lx-gray-02) !important;
+  color: var(--ls-primary-text-color) !important;
+}
+
+.cp__header .rtc-collaborators:hover {
+  background-color: var(--lx-gray-04) !important;
+}
+
+/* Desktop Window Controls (Minimize, Maximize, Close) */
+.window-controls,
+.frame-buttons,
+.electron-window-controls {
+  color: var(--ls-header-button-text-color) !important;
+}
+
+.window-controls button:hover,
+.frame-buttons button:hover,
+.electron-window-controls button:hover {
+  background-color: var(--ls-header-button-hover) !important;
+  color: var(--ls-header-button-text-color-hover) !important;
+}
+
+.window-controls button.close:hover,
+.frame-buttons button.close:hover,
+.electron-window-controls button.close:hover {
+  background-color: var(--nord11) !important;
+  color: var(--nord6) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 7. Inputs, Forms & Headings                                                */
+/* -------------------------------------------------------------------------- */
+
+#app-container
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select,
+    .form-input,
+    .form-select,
+    .cp__select-input,
+    .cp__filters-input
+  ) {
+  border-color: var(--lx-gray-07) !important;
+  color: var(--ls-primary-text-color) !important;
+  background-color: hsl(var(--background)) !important;
+}
+
+#app-container
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select,
+    .form-input,
+    .form-select
+  ):focus {
+  border-color: var(--ls-active-primary-color) !important;
+  outline: none;
+}
+
+:is(.editor-inner textarea, textarea.block-editor, .ls-page-title textarea) {
+  border-color: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Keep block headings clean and typographic without artificial dividers */
+.editor-inner .uniline-block:is(.h1, .h2),
+.ls-block :is(h1, h2) {
+  border-bottom-width: 0 !important;
+}
+
+.ui__button.as-ghost:hover {
+  background-color: var(--lx-gray-04) !important;
+}
+
+#app-container input[type="checkbox"] {
+  border-color: var(--lx-gray-08);
+  accent-color: var(--ls-active-primary-color);
+}
+
+#app-container input[type="checkbox"]:checked {
+  border-color: var(--ls-active-primary-color);
+  background-color: var(--ls-active-primary-color);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 8. Menus, Dialogs, Radix UI & Command Palette (CMDK)                       */
+/* -------------------------------------------------------------------------- */
+
+.menu-links-outer,
+.menu-links-wrapper,
+.dropdown-wrapper,
+.absolute-modal[data-modal-name],
+.ui__modal-panel,
+.ui__popover-content,
+.ui__select-content,
+div[data-radix-menu-content],
+.ui__dropdown-menu-content,
+.ls-context-menu-content,
+.ls-ui-float-content,
+.cp__cmdk,
+.ls-dialog-cmdk,
+.ls-dialog-select,
+.ls-property-dialog,
+.ls-preview-popup,
+.tippy-tooltip {
+  border-color: var(--lx-gray-07) !important;
+  color: var(--ls-primary-text-color) !important;
+  background-color: hsl(var(--popover)) !important;
+  box-shadow: 0 12px 30px var(--border-block-shadow) !important;
+}
+
+:is(
+    .menu-link,
+    .ui__dropdown-menu-content [role="menuitem"],
+    .ls-context-menu-content [role="menuitem"],
+    .cp__select-results > *,
+    div[data-radix-menu-content] [role="menuitem"]
+  ):is(:hover, [data-highlighted]) {
+  color: var(--ls-primary-text-color) !important;
+  background-color: var(--lx-gray-04) !important;
+}
+
+.ui__notifications .notification-area {
+  border-color: var(--lx-gray-07) !important;
+  color: var(--ls-notification-text-color) !important;
+  background-color: var(--ls-notification-background) !important;
+  box-shadow: 0 12px 30px var(--border-block-shadow);
+}
+
+.link_preview__root:hover {
+  border-color: var(--ls-active-primary-color) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 9. Logseq DB Tables & Properties                                           */
+/* -------------------------------------------------------------------------- */
+
+.ls-table,
+.table-wrapper table {
+  border-color: var(--ls-border-color) !important;
+}
+
+.ls-table th,
+.table-wrapper table th {
+  background-color: var(--ls-secondary-background-color) !important;
+  color: var(--ls-primary-text-color) !important;
+  border-color: var(--ls-border-color) !important;
+}
+
+.ls-table td,
+.table-wrapper table td {
+  border-color: var(--ls-border-color) !important;
+}
+
+.ls-table tr:hover td {
+  background-color: var(--lx-gray-04) !important;
+}
+
+/* DB Filter pills and property badges */
+.ls-property-badge,
+.db-filter-pill {
+  background-color: var(--lx-gray-04) !important;
+  color: var(--ls-primary-text-color) !important;
+  border: 1px solid var(--ls-border-color) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 10. Plugin Integrations (Tabs) & Global Scrollbars                         */
+/* -------------------------------------------------------------------------- */
+
+#kef-ts-tabs .kef-ts-header {
+  border: 1px solid var(--ls-border-color);
+  color: var(--ls-secondary-text-color);
+  background-color: var(--ls-tertiary-background-color) !important;
+}
+
+#kef-ts-tabs .kef-ts-header:hover {
+  color: var(--ls-primary-text-color);
+  background-color: var(--ls-quaternary-background-color) !important;
+}
+
+#kef-ts-tabs .kef-ts-active {
+  color: var(--ls-primary-text-color);
+  background-color: var(--ls-selection-background-color) !important;
+}
+
+main.dark,
+main.light,
+main.dark .logseq-tab-wrapper,
+main.light .logseq-tab-wrapper {
+  color: var(--ls-primary-text-color) !important;
+  background-color: var(--ls-secondary-background-color) !important;
+}
+
+.dark .logseq-tab,
+.light .logseq-tab {
+  border-color: var(--ls-border-color) !important;
+  color: var(--ls-secondary-text-color) !important;
+}
+
+.dark .logseq-tab[data-active="false"] {
+  color: var(--nord4) !important;
+  background-color: var(--nord1) !important;
+}
+
+.dark .logseq-tab[data-active="true"] {
+  border-color: var(--nord8) !important;
+  color: var(--nord6) !important;
+  background-color: var(--nord2) !important;
+}
+
+.light .logseq-tab[data-active="false"] {
+  color: var(--nord3) !important;
+  background-color: var(--nord5) !important;
+}
+
+.light .logseq-tab[data-active="true"] {
+  border-color: var(--nord10) !important;
+  color: var(--nord0) !important;
+  background-color: var(--nord4) !important;
+}
+
+.dark .logseq-tab .text-xs {
+  border-color: var(--nord3) !important;
+  color: var(--nord5) !important;
+  background-color: #242933 !important;
+}
+
+.light .logseq-tab .text-xs {
+  border-color: #cdd6e4 !important;
+  color: var(--nord2) !important;
+  background-color: var(--nord6) !important;
+}
+
+.dark .logseq-tab :is(.text-blue-600, strong),
+.light .logseq-tab :is(.text-blue-600, strong) {
+  color: var(--ls-active-secondary-color) !important;
+}
+
+.dark .logseq-tab button:hover,
+.light .logseq-tab button:hover {
+  color: var(--ls-primary-text-color) !important;
+  background-color: var(--ls-quaternary-background-color) !important;
+}
+
+* {
+  scrollbar-color: var(--ls-scrollbar-foreground-color) var(--ls-scrollbar-background-color);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 11. Opt-in #Border Blocks                                                  */
+/* -------------------------------------------------------------------------- */
+
+.ls-block:has(> .block-main-container a.tag[data-ref="border" i]) {
+  margin-block: 0.2rem;
+  padding: 0.4rem 0.65rem 0.4rem 0.15rem;
+  border: 1px solid var(--border-block-border);
+  border-radius: 0.55rem;
+  background: var(--border-block-background);
+  box-shadow: 0 2px 4px var(--border-block-shadow);
+}

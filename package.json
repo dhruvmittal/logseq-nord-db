@@ -1,0 +1,49 @@
+{
+  "name": "logseq-nord-db",
+  "version": "0.1.0",
+  "description": "An arctic, north-bluish Nord theme for Logseq DB (2.0.1+), featuring full titlebar icon coverage, pristine typography, light and dark palettes, and an optional CachyOS Nord variant.",
+  "author": "Dhruv",
+  "license": "MIT",
+  "keywords": [
+    "logseq",
+    "logseq-db",
+    "theme",
+    "nord",
+    "nord-theme",
+    "cachyos"
+  ],
+  "scripts": {
+    "check": "node scripts/validate.mjs"
+  },
+  "logseq": {
+    "id": "logseq-nord-db",
+    "title": "Nord DB",
+    "icon": "./icon.svg",
+    "unsupportedGraphType": "file",
+    "themes": [
+      {
+        "name": "Nord DB",
+        "url": "./main.css",
+        "description": "Nord DB theme using the official Arctic light palette.",
+        "mode": "light"
+      },
+      {
+        "name": "Nord DB",
+        "url": "./main.css",
+        "description": "Nord DB theme using the official Arctic dark palette.",
+        "mode": "dark"
+      },
+      {
+        "name": "Nord DB (CachyOS)",
+        "url": "./cachyos.css",
+        "description": "Nord DB theme using CachyOS deep night tones and blue accents.",
+        "mode": "dark"
+      }
+    ]
+  },
+  "effect": false,
+  "supportsDB": true,
+  "supportsDBOnly": true,
+  "theme": true,
+  "title": "Nord DB"
+}
