@@ -4,6 +4,7 @@
    Nord Theme for Logseq DB (2.0.1+)
    Official Arctic, north-bluish palette by Arctic Ice Studio
    Coordinated Dark (Polar Night) and Light (Snow Storm) palettes.
+   Borderless, seamless design matching Logseq DB's default visual hierarchy.
    ========================================================================== */
 
 /* -------------------------------------------------------------------------- */
@@ -67,15 +68,15 @@ main.dark,
   --ls-quinary-background-color: var(--nord3);
   --ls-senary-background-color: #566177;
 
-  --ls-top-bar-background: #242933;
+  --ls-top-bar-background: var(--nord0);
   --ls-main-content-background: var(--nord0);
   --ls-main-content-background-color: var(--nord0);
   --ls-left-sidebar-background: #242933;
   --ls-left-sidebar-bg-color: #242933;
   --ls-left-sidebar-background-color: #242933;
-  --ls-right-sidebar-background: var(--nord1);
-  --ls-right-sidebar-background-color: var(--nord1);
-  --ls-right-sidebar-content-background: var(--nord1);
+  --ls-right-sidebar-background: #242933;
+  --ls-right-sidebar-background-color: #242933;
+  --ls-right-sidebar-content-background: #242933;
   --ls-right-sidebar-topbar-color: var(--nord5);
   --ls-right-ridebar-color: #242933;
   --ls-settings-dropdown-background: var(--nord1);
@@ -105,8 +106,8 @@ main.dark,
   --ls-page-ref-text-color-hover: var(--nord8);
   --ls-anchor-link-text-color-hover: var(--nord7);
   --ls-block-ref-link-text-color: var(--nord4);
-  --ls-tag-text-color: var(--nord12);
-  --ls-tag-text-hover-color: var(--nord13);
+  --ls-tag-text-color: var(--nord8);
+  --ls-tag-text-hover-color: var(--nord7);
   --ls-dropdown-title-color: var(--nord8);
   --ls-active-primary-color: var(--nord8);
   --ls-active-secondary-color: var(--nord9);
@@ -114,27 +115,27 @@ main.dark,
   --ls-button-background-hsl: 213deg 31% 52%;
   --ls-button-text-color: var(--nord6);
 
-  /* Borders & Bullet Guides */
-  --ls-border-color: var(--nord2);
-  --ls-secondary-border-color: var(--nord3);
-  --ls-tertiary-border-color: var(--nord1);
+  /* Subtle Borders & Bullet Guides (No hard section dividing lines) */
+  --ls-border-color: #434c5e40;
+  --ls-secondary-border-color: #4c566a30;
+  --ls-tertiary-border-color: transparent;
   --ls-block-bullet-color: var(--nord3);
   --ls-block-bullet-border-color: var(--nord3);
   --ls-block-bullet-active-color: var(--nord8);
-  --ls-guideline-color: var(--nord2);
+  --ls-guideline-color: #434c5e60;
   --ls-guideline-hover-color: var(--nord8);
 
-  /* Interactive States & Highlights */
-  --ls-left-sidebar-active-background: var(--nord2);
-  --ls-left-sidebar-hover-background: var(--nord1);
-  --ls-header-button-background: var(--nord1);
-  --ls-header-button-hover: var(--nord2);
-  --ls-menu-hover-color: var(--nord2);
-  --ls-a-chosen-bg: var(--nord2);
-  --ls-page-reference-hover-background: var(--nord2);
-  --ls-page-reference-block-hover-background: var(--nord1);
-  --ls-selection-background-color: #434c5e99;
-  --ls-block-highlight-color: var(--nord2);
+  /* Interactive States & Highlights (Transparent block highlight to avoid full-width bars) */
+  --ls-left-sidebar-active-background: var(--nord1);
+  --ls-left-sidebar-hover-background: #2a303c;
+  --ls-header-button-background: transparent;
+  --ls-header-button-hover: #2a303c;
+  --ls-menu-hover-color: var(--nord1);
+  --ls-a-chosen-bg: var(--nord1);
+  --ls-page-reference-hover-background: var(--nord1);
+  --ls-page-reference-block-hover-background: #2a303c;
+  --ls-selection-background-color: rgba(136, 192, 208, 0.16);
+  --ls-block-highlight-color: transparent;
 
   /* Content Surfaces */
   --ls-table-tr-even-background-color: #282e39;
@@ -151,10 +152,10 @@ main.dark,
   --ls-page-mark-color: var(--nord0);
   --ls-page-mark-bg-color: var(--nord13);
 
-  /* Scrollbars */
-  --ls-scrollbar-foreground-color: var(--nord3);
-  --ls-scrollbar-background-color: #242933;
-  --ls-scrollbar-color: #242933;
+  /* Seamless Scrollbars */
+  --ls-scrollbar-foreground-color: #4c566a80;
+  --ls-scrollbar-background-color: transparent;
+  --ls-scrollbar-color: transparent;
 
   /* Heading & Typography CT Tokens */
   --color-level-1: var(--nord1);
@@ -165,11 +166,11 @@ main.dark,
   --color-level-6: var(--nord4);
   --ct-color-level-1: var(--nord1);
 
-  --ct-h1-color: var(--nord8);
-  --ct-h2-color: var(--nord9);
-  --ct-h3-color: var(--nord7);
-  --ct-bold-color: var(--nord12);
-  --ct-italic-color: var(--nord15);
+  --ct-h1-color: var(--nord6);
+  --ct-h2-color: var(--nord6);
+  --ct-h3-color: var(--nord6);
+  --ct-bold-color: var(--nord6);
+  --ct-italic-color: var(--nord5);
 
   /* Opt-in #Border Block Tokens */
   --border-block-border: var(--nord8);
@@ -299,15 +300,15 @@ main.light,
   --ls-quinary-background-color: #b3bfd1;
   --ls-senary-background-color: #9cb0c6;
 
-  --ls-top-bar-background: var(--nord5);
+  --ls-top-bar-background: var(--nord6);
   --ls-main-content-background: var(--nord6);
   --ls-main-content-background-color: var(--nord6);
   --ls-left-sidebar-background: var(--nord5);
   --ls-left-sidebar-bg-color: var(--nord5);
   --ls-left-sidebar-background-color: var(--nord5);
-  --ls-right-sidebar-background: var(--nord4);
-  --ls-right-sidebar-background-color: var(--nord4);
-  --ls-right-sidebar-content-background: var(--nord4);
+  --ls-right-sidebar-background: var(--nord5);
+  --ls-right-sidebar-background-color: var(--nord5);
+  --ls-right-sidebar-content-background: var(--nord5);
   --ls-right-sidebar-topbar-color: var(--nord1);
   --ls-right-ridebar-color: var(--nord5);
   --ls-settings-dropdown-background: var(--nord5);
@@ -337,8 +338,8 @@ main.light,
   --ls-page-ref-text-color-hover: var(--nord10);
   --ls-anchor-link-text-color-hover: var(--nord9);
   --ls-block-ref-link-text-color: var(--nord1);
-  --ls-tag-text-color: #b36319;
-  --ls-tag-text-hover-color: #c97526;
+  --ls-tag-text-color: var(--nord10);
+  --ls-tag-text-hover-color: var(--nord9);
   --ls-dropdown-title-color: var(--nord10);
   --ls-active-primary-color: var(--nord10);
   --ls-active-secondary-color: var(--nord9);
@@ -346,27 +347,27 @@ main.light,
   --ls-button-background-hsl: 213deg 31% 52%;
   --ls-button-text-color: var(--nord6);
 
-  /* Borders & Bullet Guides */
-  --ls-border-color: #cdd6e4;
-  --ls-secondary-border-color: var(--nord4);
-  --ls-tertiary-border-color: var(--nord5);
+  /* Subtle Borders & Bullet Guides (No hard section dividing lines) */
+  --ls-border-color: #cdd6e440;
+  --ls-secondary-border-color: #cdd6e420;
+  --ls-tertiary-border-color: transparent;
   --ls-block-bullet-color: #abb8cc;
   --ls-block-bullet-border-color: #abb8cc;
   --ls-block-bullet-active-color: var(--nord10);
-  --ls-guideline-color: #cdd6e4;
+  --ls-guideline-color: #cdd6e460;
   --ls-guideline-hover-color: var(--nord10);
 
-  /* Interactive States & Highlights */
+  /* Interactive States & Highlights (Transparent block highlight to avoid full-width bars) */
   --ls-left-sidebar-active-background: var(--nord4);
   --ls-left-sidebar-hover-background: #edf0f5;
-  --ls-header-button-background: var(--nord4);
-  --ls-header-button-hover: #cdd6e4;
+  --ls-header-button-background: transparent;
+  --ls-header-button-hover: #edf0f5;
   --ls-menu-hover-color: var(--nord4);
   --ls-a-chosen-bg: var(--nord4);
   --ls-page-reference-hover-background: var(--nord4);
   --ls-page-reference-block-hover-background: var(--nord5);
-  --ls-selection-background-color: #88c0d040;
-  --ls-block-highlight-color: var(--nord4);
+  --ls-selection-background-color: rgba(94, 129, 172, 0.16);
+  --ls-block-highlight-color: transparent;
 
   /* Content Surfaces */
   --ls-table-tr-even-background-color: var(--nord5);
@@ -383,10 +384,10 @@ main.light,
   --ls-page-mark-color: var(--nord0);
   --ls-page-mark-bg-color: #f0d494;
 
-  /* Scrollbars */
-  --ls-scrollbar-foreground-color: #bcc6d7;
-  --ls-scrollbar-background-color: var(--nord5);
-  --ls-scrollbar-color: var(--nord5);
+  /* Seamless Scrollbars */
+  --ls-scrollbar-foreground-color: #bcc6d780;
+  --ls-scrollbar-background-color: transparent;
+  --ls-scrollbar-color: transparent;
 
   /* Heading & Typography CT Tokens */
   --color-level-1: var(--nord5);
@@ -397,11 +398,11 @@ main.light,
   --color-level-6: var(--nord3);
   --ct-color-level-1: var(--nord4);
 
-  --ct-h1-color: var(--nord10);
-  --ct-h2-color: #436d9d;
-  --ct-h3-color: #3b7f8c;
-  --ct-bold-color: #b36319;
-  --ct-italic-color: #8f5d87;
+  --ct-h1-color: var(--nord0);
+  --ct-h2-color: var(--nord0);
+  --ct-h3-color: var(--nord0);
+  --ct-bold-color: var(--nord0);
+  --ct-italic-color: var(--nord2);
 
   /* Opt-in #Border Block Tokens */
   --border-block-border: var(--nord10);
@@ -519,7 +520,6 @@ body,
   font-family: var(--font-family);
 }
 
-/* Strictly protect icon fonts against blanket font-family overrides */
 .ti,
 [class^="ti-"],
 [class*=" ti-"],
@@ -545,7 +545,7 @@ pre,
 }
 
 /* -------------------------------------------------------------------------- */
-/* 5. Solid Application Surfaces                                              */
+/* 5. Borderless, Seamless Application Surfaces (Matches Default Theme)       */
 /* -------------------------------------------------------------------------- */
 
 html,
@@ -565,19 +565,24 @@ main.theme-container-inner {
 .cp__sidebar-main-content,
 #main-content-container {
   background-color: var(--ls-main-content-background) !important;
+  border: none !important;
 }
 
+/* Left Sidebar: seamless borderless transition */
 .left-sidebar,
 .left-sidebar-inner,
 .left-sidebar-inner.as-container {
-  border-color: var(--ls-border-color) !important;
+  border-right: none !important;
+  border-color: transparent !important;
   background-color: var(--ls-left-sidebar-background) !important;
 }
 
+/* Right Sidebar: seamless borderless transition */
 .cp__right-sidebar,
 .cp__right-sidebar-inner,
 #right-sidebar {
-  border-color: var(--ls-border-color) !important;
+  border-left: none !important;
+  border-color: transparent !important;
   background-color: var(--ls-right-sidebar-background) !important;
 }
 
@@ -588,12 +593,13 @@ main.theme-container-inner {
 .sidebar-item-list,
 .sidebar-panel-content {
   background-color: var(--ls-right-sidebar-content-background) !important;
+  border: none !important;
 }
 
 .cp__right-sidebar .sidebar-item,
 .cp__right-sidebar-inner .sidebar-item,
 #right-sidebar .sidebar-item {
-  border-color: var(--ls-border-color);
+  border-color: transparent;
   background-color: var(--lx-gray-03) !important;
 }
 
@@ -605,13 +611,67 @@ main.theme-container-inner {
   ) !important;
 }
 
-.sidebar-content-group-inner > .hd,
-.left-sidebar-inner :is(.favorite-item, .recent-item):hover {
+/* -------------------------------------------------------------------------- */
+/* 6. Sidebar Navigation Items & Section Headers                              */
+/* -------------------------------------------------------------------------- */
+
+/* Section headers: subtle, compact, muted uppercase/tracking */
+.left-sidebar-inner :is(.nav-header, .sidebar-content-group-inner > .hd, .ui__collapsible-header) {
+  color: var(--ls-secondary-text-color) !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em;
+  background: transparent !important;
+  padding: 6px 10px !important;
+}
+
+/* Navigation items pill styling */
+.left-sidebar-inner :is(.nav-item, .item, li > a, a.item, .favorite-item, .recent-item) {
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
+  margin: 1px 6px !important;
+  color: var(--ls-primary-text-color) !important;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.left-sidebar-inner :is(.nav-item, .item, li > a, a.item, .favorite-item, .recent-item):hover {
   background-color: var(--lx-gray-04) !important;
+  color: var(--ls-title-text-color) !important;
+}
+
+/* Active navigation item pill (Matches default theme's highlighted "Journals" pill) */
+.left-sidebar-inner :is(
+  .nav-item.active,
+  .item.active,
+  a.item.active,
+  a.active,
+  [data-active="true"],
+  [aria-current="page"],
+  .is-active,
+  [data-state="active"],
+  .bg-accent,
+  .as-active
+) {
+  background-color: var(--lx-gray-05) !important;
+  color: var(--ls-title-text-color) !important;
+  font-weight: 500 !important;
+}
+
+.left-sidebar-inner :is(
+  .nav-item.active,
+  .item.active,
+  a.item.active,
+  a.active,
+  [data-active="true"],
+  [aria-current="page"],
+  .is-active,
+  [data-state="active"]
+) svg {
+  color: var(--ls-active-primary-color) !important;
 }
 
 /* -------------------------------------------------------------------------- */
-/* 6. Complete Titlebar & Header Coverage (Logseq DB 2.0.1)                  */
+/* 7. Seamless Titlebar & Header Coverage (Logseq DB 2.0.1)                  */
 /* -------------------------------------------------------------------------- */
 
 .cp__header,
@@ -621,12 +681,11 @@ main.theme-container-inner {
 .window-title-bar,
 [data-tauri-drag-region],
 .electron-drag-region {
-  border-bottom: 1px solid var(--ls-border-color) !important;
+  border-bottom: none !important;
   background: var(--ls-top-bar-background) !important;
   color: var(--ls-primary-text-color) !important;
 }
 
-/* Universal header buttons & action elements */
 .cp__header :is(button, .button, .ui__button, a, .nav-action) {
   color: var(--ls-header-button-text-color) !important;
   transition: color 0.15s ease, background-color 0.15s ease;
@@ -644,32 +703,36 @@ main.theme-container-inner {
   ) {
   color: var(--ls-header-button-text-color-hover) !important;
   background-color: var(--ls-header-button-hover) !important;
+  border-radius: 6px;
 }
 
-/* Universal Titlebar SVG Icon handling */
-.cp__header svg,
-.cp__header :is(button, .button, .ui__button, a, span) > svg,
-.titlebar svg {
-  color: inherit !important;
+/* Standard navigation/action icons adopt header color */
+.cp__header :is(.nav-history, .window-controls, .frame-buttons, [data-button="icon"]) > svg,
+.cp__header button:not([class*="text-"]):not(.rtc-collaborators) > svg {
+  color: inherit;
 }
 
-.cp__header svg:not([fill="none"]),
-.titlebar svg:not([fill="none"]) {
-  fill: currentColor;
+/* Preserve semantic status colors in the header (sync status, shield, avatars) */
+.cp__header :is([class*="text-green"], [class*="text-emerald"], .text-success) svg,
+.cp__header svg:is([class*="text-green"], [class*="text-emerald"], .text-success) {
+  color: var(--nord14) !important;
 }
 
-.cp__header svg[stroke],
-.titlebar svg[stroke] {
-  stroke: currentColor;
+.cp__header :is([class*="text-blue"], [class*="text-sky"], .text-info) svg,
+.cp__header svg:is([class*="text-blue"], [class*="text-sky"], .text-info) {
+  color: var(--nord8) !important;
 }
 
-.cp__header svg[fill="none"],
-.titlebar svg[fill="none"] {
-  fill: none !important;
-  stroke: currentColor !important;
+.cp__header :is([class*="text-yellow"], [class*="text-amber"], .text-warning) svg,
+.cp__header svg:is([class*="text-yellow"], [class*="text-amber"], .text-warning) {
+  color: var(--nord13) !important;
 }
 
-/* Navigation History (Back / Forward arrows) */
+.cp__header :is([class*="text-red"], [class*="text-rose"], .text-danger) svg,
+.cp__header svg:is([class*="text-red"], [class*="text-rose"], .text-danger) {
+  color: var(--nord11) !important;
+}
+
 .cp__header .nav-history,
 .cp__header .nav-history :is(button, .ui__button) {
   color: var(--ls-header-button-text-color) !important;
@@ -685,7 +748,6 @@ main.theme-container-inner {
   cursor: not-allowed;
 }
 
-/* Titlebar Database / Graph selector */
 .cp__header :is(.current-repo, .repo-name, .graph-selector) {
   color: var(--ls-title-text-color) !important;
   font-weight: 500;
@@ -695,7 +757,6 @@ main.theme-container-inner {
   color: var(--ls-active-primary-color) !important;
 }
 
-/* Titlebar Search Bar & Search Progress */
 .cp__header .search-index-progress {
   background-color: var(--ls-tertiary-background-color) !important;
 }
@@ -715,19 +776,18 @@ main.theme-container-inner {
   border-color: var(--ls-active-primary-color) !important;
 }
 
-/* Titlebar Sync & RTC collaborators indicator */
 .cp__header .rtc-collaborators,
 .cp__header .rtc-collaborators.bg-gray-01 {
-  border: 1px solid var(--ls-border-color) !important;
+  border: none !important;
   background-color: var(--lx-gray-02) !important;
   color: var(--ls-primary-text-color) !important;
+  border-radius: 9999px;
 }
 
 .cp__header .rtc-collaborators:hover {
   background-color: var(--lx-gray-04) !important;
 }
 
-/* Desktop Window Controls (Minimize, Maximize, Close) */
 .window-controls,
 .frame-buttons,
 .electron-window-controls {
@@ -749,7 +809,63 @@ main.theme-container-inner {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 7. Inputs, Forms & Headings                                                */
+/* 8. Journal Pages & Block Hierarchy (No Harsh Dividers)                     */
+/* -------------------------------------------------------------------------- */
+
+#journals .journal,
+.journal-item,
+.journal {
+  border-top: none !important;
+  border-bottom: none !important;
+  padding-top: 1rem;
+}
+
+.journal-item hr,
+.journal hr,
+.journals-separator {
+  border-color: transparent !important;
+  height: 0;
+  margin: 1.5rem 0;
+}
+
+/* Block editor focus: transparent background to eliminate ugly full-width bars */
+.ls-block > .block-main-container {
+  background-color: transparent !important;
+}
+
+.ls-block.selected > .block-main-container,
+.block-content.selected {
+  background-color: var(--ls-selection-background-color) !important;
+  border-radius: 4px;
+}
+
+/* Clean, modern tags */
+a.tag {
+  color: var(--ls-link-text-color) !important;
+  opacity: 0.9;
+  text-decoration: none;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+a.tag:hover {
+  color: var(--ls-link-text-hover-color) !important;
+  opacity: 1;
+}
+
+/* Task checkboxes */
+#app-container input[type="checkbox"] {
+  border-color: var(--nord3);
+  border-radius: 4px;
+  accent-color: var(--ls-active-primary-color);
+}
+
+#app-container input[type="checkbox"]:checked {
+  border-color: var(--ls-active-primary-color);
+  background-color: var(--ls-active-primary-color);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 9. Inputs, Forms & Headings                                                */
 /* -------------------------------------------------------------------------- */
 
 #app-container
@@ -784,7 +900,6 @@ main.theme-container-inner {
   background-color: transparent !important;
 }
 
-/* Keep block headings clean and typographic without artificial dividers */
 .editor-inner .uniline-block:is(.h1, .h2),
 .ls-block :is(h1, h2) {
   border-bottom-width: 0 !important;
@@ -794,18 +909,8 @@ main.theme-container-inner {
   background-color: var(--lx-gray-04) !important;
 }
 
-#app-container input[type="checkbox"] {
-  border-color: var(--lx-gray-08);
-  accent-color: var(--ls-active-primary-color);
-}
-
-#app-container input[type="checkbox"]:checked {
-  border-color: var(--ls-active-primary-color);
-  background-color: var(--ls-active-primary-color);
-}
-
 /* -------------------------------------------------------------------------- */
-/* 8. Menus, Dialogs, Radix UI & Command Palette (CMDK)                       */
+/* 10. Menus, Dialogs, Radix UI & Command Palette (CMDK)                      */
 /* -------------------------------------------------------------------------- */
 
 .menu-links-outer,
@@ -854,7 +959,7 @@ div[data-radix-menu-content],
 }
 
 /* -------------------------------------------------------------------------- */
-/* 9. Logseq DB Tables & Properties                                           */
+/* 11. Logseq DB Tables & Properties                                          */
 /* -------------------------------------------------------------------------- */
 
 .ls-table,
@@ -878,7 +983,6 @@ div[data-radix-menu-content],
   background-color: var(--lx-gray-04) !important;
 }
 
-/* DB Filter pills and property badges */
 .ls-property-badge,
 .db-filter-pill {
   background-color: var(--lx-gray-04) !important;
@@ -887,7 +991,7 @@ div[data-radix-menu-content],
 }
 
 /* -------------------------------------------------------------------------- */
-/* 10. Plugin Integrations (Tabs) & Global Scrollbars                         */
+/* 12. Plugin Integrations (Tabs) & Seamless Scrollbars                       */
 /* -------------------------------------------------------------------------- */
 
 #kef-ts-tabs .kef-ts-header {
@@ -966,11 +1070,29 @@ main.light .logseq-tab-wrapper {
 }
 
 * {
-  scrollbar-color: var(--ls-scrollbar-foreground-color) var(--ls-scrollbar-background-color);
+  scrollbar-color: var(--ls-scrollbar-foreground-color) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--ls-scrollbar-foreground-color) !important;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--lx-gray-08) !important;
 }
 
 /* -------------------------------------------------------------------------- */
-/* 11. Opt-in #Border Blocks                                                  */
+/* 13. Opt-in #Border Blocks                                                  */
 /* -------------------------------------------------------------------------- */
 
 .ls-block:has(> .block-main-container a.tag[data-ref="border" i]) {

@@ -4,14 +4,15 @@
    Nord DB (CachyOS Variant)
    Optimized for CachyOS Nord / KDE Color Scheme
    Deep dark canvas (#141a21 / #181b28) with #1e2233 frames & vibrant cyan accents
+   Borderless, seamless design matching Logseq DB's default visual hierarchy.
    ========================================================================== */
 
 :root {
   /* CachyOS Nord Core Palette */
   --cachy-bg: #141a21;          /* Nord0 Deep Night - Main Background */
   --cachy-frame: #1e2233;       /* Darker Night - Sidebar / Titlebar Frame */
-  --cachy-elevated: #181b28;    /* Elevated Surfaces & Bubbles */
-  --cachy-panel: #24283b;       /* Panel / Editor Accent Background */
+  --cachy-elevated: #181b28;    /* Elevated Surfaces & Active Hovers */
+  --cachy-panel: #24283b;       /* Panel / Active Navigation Background */
   --cachy-text: #e1ebf5;        /* Cachy White - Active Foreground */
   --cachy-text-dim: #a7b4ce;    /* Dimmed Blue-Grey */
   --cachy-text-muted: #7c9bba;  /* Subtle Green-Blue text */
@@ -49,15 +50,15 @@ main.dark,
   --ls-quinary-background-color: #313852;
   --ls-senary-background-color: #404a69;
 
-  --ls-top-bar-background: var(--cachy-frame);
+  --ls-top-bar-background: var(--cachy-bg);
   --ls-main-content-background: var(--cachy-bg);
   --ls-main-content-background-color: var(--cachy-bg);
   --ls-left-sidebar-background: var(--cachy-frame);
   --ls-left-sidebar-bg-color: var(--cachy-frame);
   --ls-left-sidebar-background-color: var(--cachy-frame);
-  --ls-right-sidebar-background: var(--cachy-elevated);
-  --ls-right-sidebar-background-color: var(--cachy-elevated);
-  --ls-right-sidebar-content-background: var(--cachy-elevated);
+  --ls-right-sidebar-background: var(--cachy-frame);
+  --ls-right-sidebar-background-color: var(--cachy-frame);
+  --ls-right-sidebar-content-background: var(--cachy-frame);
   --ls-right-sidebar-topbar-color: var(--cachy-text);
   --ls-right-ridebar-color: var(--cachy-frame);
   --ls-settings-dropdown-background: var(--cachy-elevated);
@@ -87,8 +88,8 @@ main.dark,
   --ls-page-ref-text-color-hover: var(--cachy-accent-bright);
   --ls-anchor-link-text-color-hover: var(--cachy-accent-bright);
   --ls-block-ref-link-text-color: var(--cachy-text-dim);
-  --ls-tag-text-color: #d08770;
-  --ls-tag-text-hover-color: #ebcb8b;
+  --ls-tag-text-color: var(--cachy-link);
+  --ls-tag-text-hover-color: var(--cachy-accent-bright);
   --ls-dropdown-title-color: var(--cachy-accent);
   --ls-active-primary-color: var(--cachy-accent);
   --ls-active-secondary-color: var(--cachy-link);
@@ -96,27 +97,27 @@ main.dark,
   --ls-button-background-hsl: 228deg 24% 19%;
   --ls-button-text-color: var(--cachy-text);
 
-  /* Borders & Bullet Guides */
-  --ls-border-color: var(--cachy-border);
-  --ls-secondary-border-color: #3b4562;
-  --ls-tertiary-border-color: var(--cachy-border-subtle);
+  /* Subtle Borders & Bullet Guides (No hard section dividing lines) */
+  --ls-border-color: #2c334940;
+  --ls-secondary-border-color: #3b456230;
+  --ls-tertiary-border-color: transparent;
   --ls-block-bullet-color: #4a5679;
   --ls-block-bullet-border-color: #4a5679;
   --ls-block-bullet-active-color: var(--cachy-accent);
-  --ls-guideline-color: var(--cachy-border);
+  --ls-guideline-color: #2c334960;
   --ls-guideline-hover-color: var(--cachy-accent);
 
-  /* Interactive States & Highlights */
+  /* Interactive States & Highlights (Transparent block highlight to avoid full-width bars) */
   --ls-left-sidebar-active-background: var(--cachy-panel);
   --ls-left-sidebar-hover-background: var(--cachy-elevated);
-  --ls-header-button-background: var(--cachy-elevated);
-  --ls-header-button-hover: var(--cachy-panel);
+  --ls-header-button-background: transparent;
+  --ls-header-button-hover: var(--cachy-elevated);
   --ls-menu-hover-color: var(--cachy-panel);
   --ls-a-chosen-bg: var(--cachy-panel);
   --ls-page-reference-hover-background: var(--cachy-panel);
   --ls-page-reference-block-hover-background: var(--cachy-elevated);
-  --ls-selection-background-color: #2ea4d633;
-  --ls-block-highlight-color: var(--cachy-panel);
+  --ls-selection-background-color: rgba(46, 164, 214, 0.16);
+  --ls-block-highlight-color: transparent;
 
   /* Content Surfaces */
   --ls-table-tr-even-background-color: #171c26;
@@ -133,10 +134,10 @@ main.dark,
   --ls-page-mark-color: var(--cachy-bg);
   --ls-page-mark-bg-color: #ebcb8b;
 
-  /* Scrollbars */
-  --ls-scrollbar-foreground-color: #3b4562;
-  --ls-scrollbar-background-color: var(--cachy-frame);
-  --ls-scrollbar-color: var(--cachy-frame);
+  /* Seamless Scrollbars */
+  --ls-scrollbar-foreground-color: #3b456280;
+  --ls-scrollbar-background-color: transparent;
+  --ls-scrollbar-color: transparent;
 
   /* Heading & Typography CT Tokens */
   --color-level-1: var(--cachy-elevated);
@@ -147,11 +148,11 @@ main.dark,
   --color-level-6: var(--cachy-text-dim);
   --ct-color-level-1: var(--cachy-elevated);
 
-  --ct-h1-color: var(--cachy-accent);
-  --ct-h2-color: var(--cachy-link);
-  --ct-h3-color: var(--cachy-accent-bright);
-  --ct-bold-color: #d08770;
-  --ct-italic-color: #b48ead;
+  --ct-h1-color: var(--cachy-text);
+  --ct-h2-color: var(--cachy-text);
+  --ct-h3-color: var(--cachy-text);
+  --ct-bold-color: var(--cachy-text);
+  --ct-italic-color: var(--cachy-text-dim);
 
   /* Opt-in #Border Block Tokens */
   --border-block-border: var(--cachy-accent);
@@ -294,7 +295,7 @@ pre,
 }
 
 /* -------------------------------------------------------------------------- */
-/* Solid Application Surfaces                                                 */
+/* Borderless, Seamless Application Surfaces (Matches Default Theme)          */
 /* -------------------------------------------------------------------------- */
 
 html,
@@ -314,19 +315,24 @@ main.theme-container-inner {
 .cp__sidebar-main-content,
 #main-content-container {
   background-color: var(--ls-main-content-background) !important;
+  border: none !important;
 }
 
+/* Left Sidebar: seamless borderless transition */
 .left-sidebar,
 .left-sidebar-inner,
 .left-sidebar-inner.as-container {
-  border-color: var(--ls-border-color) !important;
+  border-right: none !important;
+  border-color: transparent !important;
   background-color: var(--ls-left-sidebar-background) !important;
 }
 
+/* Right Sidebar: seamless borderless transition */
 .cp__right-sidebar,
 .cp__right-sidebar-inner,
 #right-sidebar {
-  border-color: var(--ls-border-color) !important;
+  border-left: none !important;
+  border-color: transparent !important;
   background-color: var(--ls-right-sidebar-background) !important;
 }
 
@@ -337,12 +343,13 @@ main.theme-container-inner {
 .sidebar-item-list,
 .sidebar-panel-content {
   background-color: var(--ls-right-sidebar-content-background) !important;
+  border: none !important;
 }
 
 .cp__right-sidebar .sidebar-item,
 .cp__right-sidebar-inner .sidebar-item,
 #right-sidebar .sidebar-item {
-  border-color: var(--ls-border-color);
+  border-color: var(--cachy-border-subtle);
   background-color: var(--cachy-elevated) !important;
 }
 
@@ -354,13 +361,67 @@ main.theme-container-inner {
   ) !important;
 }
 
-.sidebar-content-group-inner > .hd,
-.left-sidebar-inner :is(.favorite-item, .recent-item):hover {
+/* -------------------------------------------------------------------------- */
+/* Sidebar Navigation Items & Section Headers                                 */
+/* -------------------------------------------------------------------------- */
+
+/* Section headers: subtle, compact, muted uppercase/tracking */
+.left-sidebar-inner :is(.nav-header, .sidebar-content-group-inner > .hd, .ui__collapsible-header) {
+  color: var(--cachy-text-muted) !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em;
+  background: transparent !important;
+  padding: 6px 10px !important;
+}
+
+/* Navigation items pill styling */
+.left-sidebar-inner :is(.nav-item, .item, li > a, a.item, .favorite-item, .recent-item) {
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
+  margin: 1px 6px !important;
+  color: var(--cachy-text-dim) !important;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.left-sidebar-inner :is(.nav-item, .item, li > a, a.item, .favorite-item, .recent-item):hover {
+  background-color: var(--cachy-elevated) !important;
+  color: var(--cachy-text) !important;
+}
+
+/* Active navigation item pill (Matches default theme's highlighted "Journals" pill) */
+.left-sidebar-inner :is(
+  .nav-item.active,
+  .item.active,
+  a.item.active,
+  a.active,
+  [data-active="true"],
+  [aria-current="page"],
+  .is-active,
+  [data-state="active"],
+  .bg-accent,
+  .as-active
+) {
   background-color: var(--cachy-panel) !important;
+  color: var(--cachy-text) !important;
+  font-weight: 500 !important;
+}
+
+.left-sidebar-inner :is(
+  .nav-item.active,
+  .item.active,
+  a.item.active,
+  a.active,
+  [data-active="true"],
+  [aria-current="page"],
+  .is-active,
+  [data-state="active"]
+) svg {
+  color: var(--cachy-accent) !important;
 }
 
 /* -------------------------------------------------------------------------- */
-/* Titlebar & Header Coverage (Logseq DB 2.0.1)                               */
+/* Seamless Titlebar & Header Coverage (Logseq DB 2.0.1)                      */
 /* -------------------------------------------------------------------------- */
 
 .cp__header,
@@ -370,7 +431,7 @@ main.theme-container-inner {
 .window-title-bar,
 [data-tauri-drag-region],
 .electron-drag-region {
-  border-bottom: 1px solid var(--ls-border-color) !important;
+  border-bottom: none !important;
   background: var(--ls-top-bar-background) !important;
   color: var(--ls-primary-text-color) !important;
 }
@@ -392,28 +453,34 @@ main.theme-container-inner {
   ) {
   color: var(--ls-header-button-text-color-hover) !important;
   background-color: var(--ls-header-button-hover) !important;
+  border-radius: 6px;
 }
 
-.cp__header svg,
-.cp__header :is(button, .button, .ui__button, a, span) > svg,
-.titlebar svg {
-  color: inherit !important;
+/* Standard navigation/action icons adopt header color */
+.cp__header :is(.nav-history, .window-controls, .frame-buttons, [data-button="icon"]) > svg,
+.cp__header button:not([class*="text-"]):not(.rtc-collaborators) > svg {
+  color: inherit;
 }
 
-.cp__header svg:not([fill="none"]),
-.titlebar svg:not([fill="none"]) {
-  fill: currentColor;
+/* Preserve semantic status colors in the header (sync status, shield, avatars) */
+.cp__header :is([class*="text-green"], [class*="text-emerald"], .text-success) svg,
+.cp__header svg:is([class*="text-green"], [class*="text-emerald"], .text-success) {
+  color: #a3be8c !important;
 }
 
-.cp__header svg[stroke],
-.titlebar svg[stroke] {
-  stroke: currentColor;
+.cp__header :is([class*="text-blue"], [class*="text-sky"], .text-info) svg,
+.cp__header svg:is([class*="text-blue"], [class*="text-sky"], .text-info) {
+  color: var(--cachy-accent) !important;
 }
 
-.cp__header svg[fill="none"],
-.titlebar svg[fill="none"] {
-  fill: none !important;
-  stroke: currentColor !important;
+.cp__header :is([class*="text-yellow"], [class*="text-amber"], .text-warning) svg,
+.cp__header svg:is([class*="text-yellow"], [class*="text-amber"], .text-warning) {
+  color: #ebcb8b !important;
+}
+
+.cp__header :is([class*="text-red"], [class*="text-rose"], .text-danger) svg,
+.cp__header svg:is([class*="text-red"], [class*="text-rose"], .text-danger) {
+  color: #bf616a !important;
 }
 
 .cp__header .nav-history,
@@ -451,7 +518,7 @@ main.theme-container-inner {
 .cp__header :is(.search-trigger, [data-testid="search-bar"], .search-bar) {
   color: var(--ls-primary-text-color) !important;
   background-color: var(--ls-search-background-color) !important;
-  border: 1px solid var(--ls-border-color) !important;
+  border: 1px solid var(--cachy-border) !important;
   border-radius: 6px;
 }
 
@@ -461,9 +528,10 @@ main.theme-container-inner {
 
 .cp__header .rtc-collaborators,
 .cp__header .rtc-collaborators.bg-gray-01 {
-  border: 1px solid var(--ls-border-color) !important;
+  border: none !important;
   background-color: var(--cachy-elevated) !important;
   color: var(--ls-primary-text-color) !important;
+  border-radius: 9999px;
 }
 
 .cp__header .rtc-collaborators:hover {
@@ -488,6 +556,62 @@ main.theme-container-inner {
 .electron-window-controls button.close:hover {
   background-color: #bf616a !important;
   color: var(--cachy-text) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Journal Pages & Block Hierarchy (No Harsh Dividers)                        */
+/* -------------------------------------------------------------------------- */
+
+#journals .journal,
+.journal-item,
+.journal {
+  border-top: none !important;
+  border-bottom: none !important;
+  padding-top: 1rem;
+}
+
+.journal-item hr,
+.journal hr,
+.journals-separator {
+  border-color: transparent !important;
+  height: 0;
+  margin: 1.5rem 0;
+}
+
+/* Block editor focus: transparent background to eliminate ugly full-width bars */
+.ls-block > .block-main-container {
+  background-color: transparent !important;
+}
+
+.ls-block.selected > .block-main-container,
+.block-content.selected {
+  background-color: var(--ls-selection-background-color) !important;
+  border-radius: 4px;
+}
+
+/* Clean, modern tags */
+a.tag {
+  color: var(--cachy-link) !important;
+  opacity: 0.9;
+  text-decoration: none;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+a.tag:hover {
+  color: var(--cachy-accent-bright) !important;
+  opacity: 1;
+}
+
+/* Task checkboxes */
+#app-container input[type="checkbox"] {
+  border-color: #4a5679;
+  border-radius: 4px;
+  accent-color: var(--cachy-accent);
+}
+
+#app-container input[type="checkbox"]:checked {
+  border-color: var(--cachy-accent);
+  background-color: var(--cachy-accent);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -533,16 +657,6 @@ main.theme-container-inner {
 
 .ui__button.as-ghost:hover {
   background-color: var(--cachy-panel) !important;
-}
-
-#app-container input[type="checkbox"] {
-  border-color: var(--cachy-border);
-  accent-color: var(--ls-active-primary-color);
-}
-
-#app-container input[type="checkbox"]:checked {
-  border-color: var(--ls-active-primary-color);
-  background-color: var(--ls-active-primary-color);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -600,19 +714,19 @@ div[data-radix-menu-content],
 
 .ls-table,
 .table-wrapper table {
-  border-color: var(--ls-border-color) !important;
+  border-color: var(--cachy-border) !important;
 }
 
 .ls-table th,
 .table-wrapper table th {
   background-color: var(--cachy-frame) !important;
   color: var(--ls-primary-text-color) !important;
-  border-color: var(--ls-border-color) !important;
+  border-color: var(--cachy-border) !important;
 }
 
 .ls-table td,
 .table-wrapper table td {
-  border-color: var(--ls-border-color) !important;
+  border-color: var(--cachy-border) !important;
 }
 
 .ls-table tr:hover td {
@@ -623,15 +737,15 @@ div[data-radix-menu-content],
 .db-filter-pill {
   background-color: var(--cachy-panel) !important;
   color: var(--ls-primary-text-color) !important;
-  border: 1px solid var(--ls-border-color) !important;
+  border: 1px solid var(--cachy-border) !important;
 }
 
 /* -------------------------------------------------------------------------- */
-/* Plugin Integrations (Tabs) & Global Scrollbars                             */
+/* Plugin Integrations (Tabs) & Seamless Scrollbars                           */
 /* -------------------------------------------------------------------------- */
 
 #kef-ts-tabs .kef-ts-header {
-  border: 1px solid var(--ls-border-color);
+  border: 1px solid var(--cachy-border);
   color: var(--ls-secondary-text-color);
   background-color: var(--cachy-frame) !important;
 }
@@ -653,7 +767,7 @@ main.dark .logseq-tab-wrapper {
 }
 
 .dark .logseq-tab {
-  border-color: var(--ls-border-color) !important;
+  border-color: var(--cachy-border) !important;
   color: var(--cachy-text-dim) !important;
 }
 
@@ -684,7 +798,25 @@ main.dark .logseq-tab-wrapper {
 }
 
 * {
-  scrollbar-color: var(--ls-scrollbar-foreground-color) var(--ls-scrollbar-background-color);
+  scrollbar-color: var(--ls-scrollbar-foreground-color) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #3b456280 !important;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #4e5a7e !important;
 }
 
 /* -------------------------------------------------------------------------- */
