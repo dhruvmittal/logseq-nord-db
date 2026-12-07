@@ -50,7 +50,7 @@ main.dark,
   --ls-quinary-background-color: #313852;
   --ls-senary-background-color: #404a69;
 
-  --ls-top-bar-background: var(--cachy-bg);
+  --ls-top-bar-background: var(--cachy-frame);
   --ls-main-content-background: var(--cachy-bg);
   --ls-main-content-background-color: var(--cachy-bg);
   --ls-left-sidebar-background: var(--cachy-frame);

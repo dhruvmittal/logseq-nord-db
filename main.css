@@ -68,7 +68,7 @@ main.dark,
   --ls-quinary-background-color: var(--nord3);
   --ls-senary-background-color: #566177;
 
-  --ls-top-bar-background: var(--nord0);
+  --ls-top-bar-background: #242933;
   --ls-main-content-background: var(--nord0);
   --ls-main-content-background-color: var(--nord0);
   --ls-left-sidebar-background: #242933;
@@ -300,7 +300,7 @@ main.light,
   --ls-quinary-background-color: #b3bfd1;
   --ls-senary-background-color: #9cb0c6;
 
-  --ls-top-bar-background: var(--nord6);
+  --ls-top-bar-background: var(--nord5);
   --ls-main-content-background: var(--nord6);
   --ls-main-content-background-color: var(--nord6);
   --ls-left-sidebar-background: var(--nord5);
