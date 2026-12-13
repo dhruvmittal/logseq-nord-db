@@ -779,13 +779,9 @@ main.theme-container-inner {
 .cp__header .rtc-collaborators,
 .cp__header .rtc-collaborators.bg-gray-01 {
   border: none !important;
-  background-color: var(--lx-gray-02) !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
   color: var(--ls-primary-text-color) !important;
-  border-radius: 9999px;
-}
-
-.cp__header .rtc-collaborators:hover {
-  background-color: var(--lx-gray-04) !important;
 }
 
 .window-controls,
